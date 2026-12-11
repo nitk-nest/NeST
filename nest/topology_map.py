@@ -343,19 +343,19 @@ class TopologyMap:
         Node Object
         """
         node = None
+        target_ip = address.get_addr(with_subnet=False)
         with TopologyMap.lock:
             for ns_id in TopologyMap.get_nodes():
                 if any(
-                    address in device.get_address(as_list=True)
+                    dev_addr.get_addr(with_subnet=False) == target_ip
                     for device in TopologyMap.get_devices(ns_id).values()
+                    for dev_addr in device.get_address(as_list=True)
                 ):
                     node = TopologyMap.get_node(ns_id)
                     break
 
         if node is None:
-            raise ValueError(
-                f"Address {address.get_addr(with_subnet=False)} doesn't exist in TopologyMap"
-            )
+            raise ValueError(f"Address {target_ip} doesn't exist in TopologyMap")
 
         return node
 

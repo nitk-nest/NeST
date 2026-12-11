@@ -7,6 +7,7 @@ import unittest
 from nest.topology.device.device import Device
 from nest.topology_map import TopologyMap
 from nest.topology import Node, connect
+from nest.topology.address import Address
 
 # pylint: disable=missing-docstring
 # pylint: disable=too-many-instance-attributes
@@ -80,6 +81,34 @@ class TestTopologyMap(unittest.TestCase):
         )
 
         TopologyMap.move_device(self.ns_id2, self.ns_id1, self.int_id1)
+
+    def test_get_node_from_address(self):
+        eth1 = TopologyMap.get_device(self.ns_id1, self.int_id1)
+        eth2 = TopologyMap.get_device(self.ns_id2, self.int_id2)
+        eth1.set_address(["10.0.0.1/24", "2001:1::1/64"])
+        eth2.set_address(["10.0.0.2/24", "2001:1::2/64"])
+
+        self.assertEqual(
+            TopologyMap.get_node_from_address(Address("10.0.0.1/24")).name,
+            self.ns_name1,
+        )
+        self.assertEqual(
+            TopologyMap.get_node_from_address(Address("10.0.0.2")).name,
+            self.ns_name2,
+        )
+        self.assertEqual(
+            TopologyMap.get_node_from_address(
+                Address("2001:0001:0000:0000::0001")
+            ).name,
+            self.ns_name1,
+        )
+        self.assertEqual(
+            TopologyMap.get_node_from_address(Address("2001:1::2/64")).name,
+            self.ns_name2,
+        )
+
+        with self.assertRaises(ValueError):
+            TopologyMap.get_node_from_address(Address("10.0.0.3"))
 
 
 if __name__ == "__main__":
