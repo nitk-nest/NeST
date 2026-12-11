@@ -353,7 +353,7 @@ class RoutingHelper:
                         .interfaces[0]
                         .get_address(not self.ipv6_routing, self.ipv6_routing, True)
                     ):
-                        if not self.hosts[i].ping(k_addr.get_addr(), verbose=0):
+                        if not self.hosts[i].ping(k_addr, verbose=0):
                             converged = False
                             break
                     if not converged:
