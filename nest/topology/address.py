@@ -186,7 +186,7 @@ class Address:
         """
         if prefix_len is None:
             prefix_len = 32
-        addr_str = addr_str + "/" + str(prefix_len)
+        addr_str = ip_address(addr_str).compressed + "/" + str(prefix_len)
         return addr_str
 
     def _get_ipv4_mapped_ipv6_address(self, addr_str, prefix_len):
@@ -235,9 +235,17 @@ class Address:
 
         """
         if prefix_len is None:
-            prefix_len = "128"
-        addr_str = addr_str + "/" + str(prefix_len)
+            prefix_len = 128
+        addr_str = ip_address(addr_str).compressed + "/" + str(prefix_len)
         return addr_str
+
+    def __eq__(self, other):
+        if not isinstance(other, Address):
+            return NotImplemented
+        return self.ip_addr == other.ip_addr
+
+    def __hash__(self):
+        return hash(self.ip_addr)
 
     def __repr__(self):
         classname = self.__class__.__name__

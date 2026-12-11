@@ -79,6 +79,14 @@ class TestTopologyAddress(unittest.TestCase):
         with self.assertRaises(Exception):
             Subnet("DEFAULT")  # DEFAULT cannot be a subnet
 
+    def test_canonical_and_equality(self):
+        uncompressed = Address("2001:0001:0000:0000::0001/64")
+        compressed = Address("2001:1::1/64")
+        self.assertEqual(uncompressed.get_addr(), "2001:1::1/64")
+        self.assertEqual(uncompressed, compressed)
+        self.assertEqual(Address("2001:1::1"), Address("2001:1::1/128"))
+        self.assertNotEqual(compressed, Address("2001:1::1"))
+
 
 if __name__ == "__main__":
     unittest.main()

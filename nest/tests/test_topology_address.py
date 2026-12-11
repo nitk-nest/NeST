@@ -71,6 +71,13 @@ class TestTopologyAddress(unittest.TestCase):
         with self.assertRaises(Exception):
             Subnet("DEFAULT")  # DEFAULT cannot be a subnet
 
+    def test_equality(self):
+        self.assertEqual(Address("10.0.0.1/24"), Address("10.0.0.1/24"))
+        self.assertEqual(Address("10.0.0.1"), Address("10.0.0.1/32"))
+        self.assertNotEqual(Address("10.0.0.1/24"), Address("10.0.0.1"))
+        self.assertNotEqual(Address("10.0.0.1/24"), "10.0.0.1/24")
+        self.assertIn(Address("10.0.0.1/24"), {Address("10.0.0.1/24")})
+
 
 if __name__ == "__main__":
     unittest.main()
